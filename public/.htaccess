@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /desafio_php/public/
+
+# Redireciona tudo para index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
