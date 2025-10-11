@@ -87,8 +87,8 @@ INSERT INTO produtos (nome, preco, estoque, descricao, status) VALUES
 ('Régua 30cm', 4.50, 80, 'Régua plástica 30cm', 'ativo'),
 ('Calculadora Científica', 120.00, 15, 'Calculadora científica básica', 'ativo');
 
-**Para o teste ser válido, o candidato deverá preencher toda a documentação básica dentro deste mesmo arquivo README.md informando todos os tópicos necessários pra ser executado no ambiente do testador.**
-** Em casos de problema de execução do ambiente do avaliador, o teste poderá ser desconsiderado.**
+** Para o teste ser válido, o candidato deverá preencher toda a documentação básica dentro deste mesmo arquivo README.md informando todos os tópicos necessários pra ser executado no ambiente do testador. **
+** Em casos de problema de execução do ambiente do avaliador, o teste poderá ser desconsiderado. **
 
 ## Instalação
 
