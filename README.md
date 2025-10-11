@@ -1,78 +1,88 @@
-# Desafio técnico
-Pra realização desse teste o candidato deverá realizar um fork do repositório, realizar o teste inserindo os arquivos dentro do mesmo repositório e ao finalizar todo o teste deverá realizar um Pull Request para o repositório original.
+# 🧩 Desafio Técnico — Desenvolvedor PHP
 
-Desenvolver uma aplicação web simples para gerenciar **clientes** e **produtos**, utilizando uma **API principal em Node.js**
+## 📋 Descrição
 
-## 📚 O que você irá construir
+Este desafio tem como objetivo avaliar sua capacidade de desenvolver uma aplicação web completa utilizando apenas **PHP (sem frameworks)**, **MySQL**, **Bootstrap**, **jQuery** e **JavaScript**.
 
-## 1. 📦 CRUD de Produtos (Node.js + PostgreSQL)
-Desenvolver uma **API RESTful** em **Node.js + Express**, responsável por gerenciar os dados de produtos.
+Você deverá construir um **sistema de gerenciamento de Clientes e Pedidos** com **operações CRUD completas**, **paginação server-side** e **relacionamento de pedidos com múltiplos produtos**, aplicando boas práticas de código, separação em camadas (MVC), organização e clareza.
 
-- Salvar os dados no banco **PostgreSQL**
-- A API deve retornar os dados **do PostgreSQL**
-- Endpoints obrigatórios:
-  - `GET /produtos`
-  - `GET /produtos/:id`
-  - `POST /produtos`
-  - `PUT /produtos/:id`
-  - `DELETE /produtos/:id`
+---
 
-## 2. 👤 CRUD de Clientes (PHP 7.4 + MySQL)
-Desenvolver uma Aplicação Web Simples(2 paginas: uma de listagem e outra de edição, sem necessidade de login), utilizando PHP e uma estrutura básica em MVC (sem a utilização de frameworks para o backend). A aplicação deve exibir uma listagem de registros de **CLIENTES**, em formato de “table”, onde cada um destes, poderão sofrer todas as operações básicas de CRUD, **UTILIZAR O BANCO MYSQL**.
+## 🏗️ O que você irá construir
 
-O layout da aplicação deverá ser responsivo / adaptativo e utilizar o Boostrap para tal. Deve ser utilizado AJAX nas operações de CRUD utilizando jQuery.
+### 1. 👤 CRUD de Clientes
 
-- 📄 Página 1: Listagem de clientes (com filtro e tabela responsiva) - adicionar uma coluna para excluir o cliente e outra coluna  editar o cliente
-- 📄 Página 2: Edição de clientes
-- Não mostrar clientes excluidos 
+Crie uma aplicação web simples:
 
-## 3. 💻 SPA em React
-Implemente uma SPA moderna em React, que:
-- Consuma os endpoints de produtos da **API Node.js**
-- Faça CRUD completo de produtos
-- Utilize Axios ou fetch
-- O layout da aplicação deverá ser responsivo / adaptativo
-- Não mostrar produtos excluidos
-  
-## 4. Estrutura básica das tabelas
-### produtos (PostgreSQL)
-- id
-- nome
-- preco
-- estoque
-- descricao
-- status  (ativo, inativo, excluido)
-- data_alteracao
+#### 📄 Página 1 — Listagem de Clientes
+- Exibir uma **tabela responsiva** com os clientes.
+- Implementar **filtro de busca** (por nome, e-mail ou CPF).
+- Exibir botões para:
+  - **Editar** (leva à página de edição)
+  - **Excluir** (soft delete — apenas muda o status para "excluído")
+- Não exibir clientes com status "excluído".
+- Implementar **paginação server-side** (carregar registros do banco conforme a página atual).
+- Usar **AJAX com jQuery** para as ações de CRUD (sem recarregar a página).
 
-### clientes (MYSQL)
-- id
-- nome
-- cpf
-- email
-- status (ativo, inativo, excluido)
-- data_alteracao
+#### 📄 Página 2 — Edição de Cliente
+- Permitir **criação e edição** de clientes.
+- Campos obrigatórios:
+  - nome
+  - cpf
+  - email
+  - status (ativo/inativo)
+- Registrar a data da última alteração automaticamente (`data_alteracao`).
 
-**Para o teste ser válido, o candidato deverá preencher toda a documentação básica dentro deste mesmo arquivo README.md informando todos os tópicos necessários pra ser executado no ambiente do testador.**
+---
 
-Em casos de problema de execução do ambiente do avaliador, o teste poderá ser desconsiderado.
+### 2. 📦 CRUD de Pedidos
 
-# Requisitos
+Cada pedido pertence a um cliente e pode conter **vários produtos**.
 
-1. PHP 7.4;
-2. MySQL >= 5.6;
-3. Jquery
-4. Bootstrap.
-5. Git / Github.
-6. NodeJs
-7. Express
-8. React
+#### 📄 Página de Listagem de Pedidos
+- Exibir uma tabela de pedidos com:
+  - ID do pedido
+  - Nome do cliente
+  - Valor total (somatório dos produtos)
+  - Data do pedido
+  - Status (ativo, inativo, excluído)
+- Implementar filtro por cliente e status.
+- Implementar **paginação server-side**.
+- Ações:
+  - Editar pedido
+  - Excluir (soft delete)
+- A página de edição/cadastro deve permitir selecionar múltiplos produtos e suas quantidades.  
+  Cada produto adicionado vai para a tabela `pedido_produtos`.
 
-## Instalação
+#### 📄 Página de Edição/Cadastro de Pedido
+- Selecionar cliente (dropdown carregado do banco via AJAX).  
+- Selecionar produtos e quantidade.  
+- Registrar `data_alteracao`.  
+- O total do pedido é calculado somando (`quantidade * preco_unitario`) de cada produto.
 
+---
 
+#### Produtos padrão (inserts)
 
-## Utilização
+```sql
+CREATE TABLE produtos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(255) NOT NULL,
+  preco DECIMAL(10,2) NOT NULL,
+  estoque INT NOT NULL,
+  descricao TEXT,
+  status ENUM('ativo','inativo','excluido') DEFAULT 'ativo',
+  data_alteracao DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 
-
-
-## Funcionamento
+INSERT INTO produtos (nome, preco, estoque, descricao, status) VALUES
+('Caneta Azul', 2.50, 100, 'Caneta esferográfica azul', 'ativo'),
+('Caderno 100 folhas', 12.00, 50, 'Caderno pautado 100 folhas', 'ativo'),
+('Mochila Escolar', 89.90, 20, 'Mochila resistente', 'ativo'),
+('Lápis HB', 1.20, 200, 'Lápis grafite HB', 'ativo'),
+('Borracha Branca', 1.50, 150, 'Borracha macia', 'ativo'),
+('Marcador de Texto', 5.00, 60, 'Marcador amarelo fluorescente', 'ativo'),
+('Agenda 2025', 25.00, 30, 'Agenda anual 2025', 'ativo'),
+('Apontador', 3.00, 100, 'Apontador de metal', 'ativo'),
+('Régua 30cm', 4.50, 80, 'Régua plástica 30cm', 'ativo'),
+('Calculadora Científica', 120.00, 15, 'Calculadora científica básica', 'ativo');
