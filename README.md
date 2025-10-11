@@ -1,5 +1,5 @@
 # 🧩 Desafio Técnico — Desenvolvedor PHP
-
+Pra realização desse teste o candidato deverá realizar um fork do repositório, realizar o teste inserindo os arquivos dentro do mesmo repositório e ao finalizar todo o teste deverá realizar um Pull Request para o repositório original
 ## 📋 Descrição
 
 Este desafio tem como objetivo avaliar sua capacidade de desenvolver uma aplicação web completa utilizando apenas **PHP (sem frameworks)**, **MySQL**, **Bootstrap**, **jQuery** e **JavaScript**.
@@ -86,3 +86,12 @@ INSERT INTO produtos (nome, preco, estoque, descricao, status) VALUES
 ('Apontador', 3.00, 100, 'Apontador de metal', 'ativo'),
 ('Régua 30cm', 4.50, 80, 'Régua plástica 30cm', 'ativo'),
 ('Calculadora Científica', 120.00, 15, 'Calculadora científica básica', 'ativo');
+
+**Para o teste ser válido, o candidato deverá preencher toda a documentação básica dentro deste mesmo arquivo README.md informando todos os tópicos necessários pra ser executado no ambiente do testador.
+** Em casos de problema de execução do ambiente do avaliador, o teste poderá ser desconsiderado.
+
+## Instalação
+
+## Utilização
+
+## Funcionamento
